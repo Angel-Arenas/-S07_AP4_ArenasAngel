@@ -1,0 +1,16 @@
+<header>
+  <nav class="navbar">
+    <div class="logo">StreamHub</div>
+    <button class="menu-toggle" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" [class.active]="isMenuOpen">
+      <li><a href="#home" (click)="isMenuOpen = false">Inicio</a></li>
+      <li><a href="#services" (click)="isMenuOpen = false">Servicios</a></li>
+      <li><a href="#benefits" (click)="isMenuOpen = false">Beneficios</a></li>
+      <li><a href="#contact" (click)="isMenuOpen = false">Contacto</a></li>
+    </ul>
+  </nav>
+</header>

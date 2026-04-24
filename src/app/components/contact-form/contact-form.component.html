@@ -1,0 +1,60 @@
+<section id="contact" class="contact">
+  <h2>Contáctanos</h2>
+  <p class="subtitle">¿Tienes preguntas? Estamos aquí para ayudarte</p>
+  
+  <div class="form-container">
+    <form *ngIf="!submitted" (ngSubmit)="onSubmit()" #contactForm="ngForm">
+      <div class="form-group">
+        <label for="name">Nombre</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          [(ngModel)]="formData.name" 
+          required
+          placeholder="Tu nombre">
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          [(ngModel)]="formData.email" 
+          required
+          placeholder="tu@email.com">
+      </div>
+      
+      <div class="form-group">
+        <label for="plan">Plan de Interés</label>
+        <select 
+          id="plan" 
+          name="plan" 
+          [(ngModel)]="formData.plan" 
+          required>
+          <option value="">Selecciona un plan</option>
+          <option *ngFor="let plan of plans" [value]="plan">{{ plan }}</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="message">Mensaje</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          [(ngModel)]="formData.message" 
+          rows="4"
+          placeholder="¿En qué podemos ayudarte?"></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">Enviar Mensaje</button>
+    </form>
+    
+    <div *ngIf="submitted" class="success-message">
+      <div class="success-icon">✓</div>
+      <h3>¡Mensaje Enviado!</h3>
+      <p>Gracias por contactarnos. Te responderemos pronto.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<section id="services" class="services">
+  <h2>Nuestras Plataformas</h2>
+  <p class="subtitle">Elige el plan perfecto para ti</p>
+  
+  <div class="platforms-grid">
+    <div *ngFor="let platform of platforms" class="platform-card" [style.background]="platform.color">
+      <img [src]="platform.image" [alt]="platform.name" class="platform-image">
+      <h3>{{ platform.name }}</h3>
+      <div class="price">${{ platform.price }}<span>/mes</span></div>
+      <ul class="features">
+        <li *ngFor="let feature of platform.features">{{ feature }}</li>
+      </ul>
+      <button class="select-btn" (click)="selectPlan(platform)">Seleccionar</button>
+    </div>
+  </div>
+</section>
